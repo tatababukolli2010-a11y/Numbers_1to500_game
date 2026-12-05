@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Build and Win – Numbers 1 to 500 | బిల్డ్ అండ్ విన్ – 1 నుండి 500</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Segoe UI",Roboto,"Noto Sans Telugu","Nirmala UI","Gautami",system-ui,sans-serif;
+    background:linear-gradient(160deg,#c9f0ff 0%,#fff6d6 55%,#ffe0ec 100%);min-height:100vh;color:#2b2350;
+    user-select:none;-webkit-user-select:none;overflow-x:hidden}
+  header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(90deg,#6a3df0,#ff5fa2);color:#fff;
+    box-shadow:0 4px 14px rgba(80,40,160,.25)}
+  #photo{width:64px;height:64px;border-radius:50%;border:3px solid #fff;flex:0 0 auto;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  header h1{margin:0;font-size:clamp(18px,4.8vw,27px);line-height:1.2}
+  header small{display:block;font-size:clamp(11px,3vw,14px);opacity:.92;font-weight:500}
+  main{max-width:980px;margin:0 auto;padding:12px}
+  .hidden{display:none!important}
+  body.L-en .te,body.L-te .en{display:none!important}
+  .langs{display:flex;gap:8px;justify-content:center;margin:2px 0 12px}
+  .lg{border:none;border-radius:999px;padding:9px 22px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;background:#fff;color:#6a3df0;box-shadow:0 3px 0 #c7b8ff}
+  .lg.on{background:#6a3df0;color:#fff;box-shadow:0 3px 0 #3d1fa8}
+  /* Level menu */
+  #menu h2{text-align:center;margin:6px 0 4px;color:#6a3df0}
+  #menu p{text-align:center;margin:0 0 12px;font-weight:600;color:#5a4a99}
+  #levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .lv{border:none;border-radius:16px;padding:10px 4px;font:inherit;font-weight:800;font-size:16px;color:#fff;cursor:pointer;
+    box-shadow:0 4px 0 rgba(0,0,0,.2);line-height:1.25}
+  .lv small{display:block;font-size:12px;line-height:1.3;font-weight:700;opacity:.95}
+  .lv .st{font-size:13px;letter-spacing:1px;min-height:16px}
+  /* Game */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .back{border:none;border-radius:12px;padding:8px 14px;font:inherit;font-weight:800;background:#fff;color:#6a3df0;box-shadow:0 3px 0 #c7b8ff;cursor:pointer}
+    #gTitle{text-align:right;font-weight:900;font-size:clamp(17px,4.6vw,23px);color:#6a3df0}
+  .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  .chip{background:#fff;border-radius:14px;padding:6px 12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:15px}
+  .chip b{color:#ff3d7f}
+  #ask{text-align:center;font-size:clamp(16px,4.4vw,22px);font-weight:800;margin:4px 0 10px;min-height:30px}
+  #ask span{display:inline-block;background:#ffd54a;border-radius:12px;padding:0 12px;margin-left:6px}
+  .play{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:16px;align-items:start}
+  #towerWrap{background:rgba(255,255,255,.55);border-radius:20px;padding:14px;border:3px dashed #a98bff;transition:background .2s}
+  #towerWrap.hover{background:rgba(255,236,150,.85)}
+  #top{text-align:center;font-size:16px;font-weight:800;color:#6a3df0;margin-bottom:8px}
+  #tower{display:flex;flex-direction:column;gap:5px}
+  .slot{width:100%;height:clamp(32px,6vh,44px);border-radius:10px;border:2px dashed #c4b5f5;display:flex;align-items:center;
+    justify-content:center;color:#c4b5f5;font-weight:800;font-size:18px;white-space:nowrap;overflow:hidden;line-height:1}
+  .slot.next{border:3px dashed #ff5fa2;background:#fff3f8;color:#ff5fa2;animation:glow 1s infinite}
+  @keyframes glow{50%{background:#ffe0ec}}
+  .slot.filled{border:none;color:#fff;font-size:clamp(19px,4.4vw,25px);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.15);
+    animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes drop{from{transform:translateY(-120px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+  #tilesBox{background:rgba(255,255,255,.6);border-radius:20px;padding:14px}
+  #tilesBox p{margin:0 0 10px;text-align:center;font-weight:700;color:#5a4a99}
+  #tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:0 auto}
+  .tile{aspect-ratio:1;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,7vw,40px);
+    font-weight:900;color:#fff;cursor:grab;touch-action:none;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+  .tile *{pointer-events:none}
+  .tile.used{visibility:hidden}
+  .tile.hint{animation:pulse .8s infinite}
+  .tile.wrong{animation:shake .45s}
+  @keyframes pulse{50%{transform:scale(1.12);box-shadow:0 0 0 6px #ffd54a,0 6px 0 rgba(0,0,0,.22)}}
+  @keyframes shake{20%,60%{transform:translateX(-8px) rotate(-4deg)}40%,80%{transform:translateX(8px) rotate(4deg)}}
+  .u69{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+  .slot .u69{text-decoration-thickness:3px;text-underline-offset:4px}
+  #ghost{position:fixed;pointer-events:none;z-index:50;transform:translate(-50%,-50%) scale(1.1);opacity:.92}
+  .msg{text-align:center;font-weight:800;font-size:17px;min-height:26px;margin-top:10px}
+  .ok{color:#21943b}.bad{color:#e0284f}
+  .ctrl{display:flex;gap:10px;justify-content:center;margin:14px 0 6px;flex-wrap:wrap}
+  .btn{border:none;border-radius:14px;padding:11px 18px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;color:#fff;
+    background:#ff5fa2;box-shadow:0 4px 0 #c22f6e}
+  .btn.g{background:#2fb35a;box-shadow:0 4px 0 #1d7d3c}
+  .btn.b{background:#3b8cff;box-shadow:0 4px 0 #1f5fc2}
+  .btn:disabled{opacity:.5}
+  @media (max-width:640px){
+    .play{grid-template-columns:44% 1fr;gap:10px}
+    #tilesBox,#towerWrap{padding:10px}
+    #tiles{gap:7px}.tile{border-radius:12px;font-size:24px}.tile.big{font-size:19px}
+    #top,#tilesBox p{font-size:13px}.slot{height:36px}.slot.filled{font-size:21px}
+  }
+  #win{position:fixed;inset:0;background:rgba(40,20,90,.55);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+  #win.show{display:flex}
+  .card{background:#fff;border-radius:26px;padding:22px 24px;text-align:center;max-width:380px;width:100%;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pop{from{transform:scale(.4);opacity:0}}
+  .card .big{font-size:72px;line-height:1}
+  .card h2{margin:8px 0 4px;color:#6a3df0;font-size:26px}
+  #stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:45}
+  footer{text-align:center;padding:16px 10px 22px;font-weight:700;color:#5a4a99;font-size:15px}
+</style>
+</head>
+<body class="L-en">
+<header>
+  <img id="photo" alt="Teacher" src="data:image/jpeg;base64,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">
+  <div>
+    <h1>🏗️ <span class="en">Build and Win – Numbers 1 to 500</span><span class="te">బిల్డ్ అండ్ విన్ – అంకెలు 1 నుండి 500</span></h1>
+    <small><span class="en">Drag the numbers and place them in order. Build and win!</span><span class="te">అంకెలను లాగి వరుసగా పెట్టండి. కట్టండి, గెలవండి!</span></small>
+  </div>
+</header>
+
+<main>
+  <div class="langs"><button class="lg on" data-l="en">English</button><button class="lg" data-l="te">తెలుగు</button></div>
+  <section id="menu">
+    <h2><span class="en">Choose a Game</span><span class="te">ఆటను ఎంచుకోండి</span></h2>
+    <p><span class="en">50 games · 10 numbers in each game</span><span class="te">50 ఆటలు · ప్రతి ఆటలో 10 అంకెలు</span></p>
+    <div id="levels"></div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="topbar">
+      <button class="back" id="backBtn">⬅ <span class="en">All Games</span><span class="te">అన్ని ఆటలు</span></button>
+      <div id="gTitle"></div>
+    </div>
+    <div class="stats">
+      <div class="chip">✅ <span class="en">Placed</span><span class="te">పెట్టినవి</span>: <b id="sDone">0</b>/10</div>
+      <div class="chip">❌ <span class="en">Mistakes</span><span class="te">తప్పులు</span>: <b id="sErr">0</b></div>
+      <div class="chip">⏱️ <span class="en">Time</span><span class="te">సమయం</span>: <b id="sTime">0</b> <span class="en">s</span><span class="te">సె</span></div>
+    </div>
+    <div id="ask"></div>
+    <div class="play">
+      <div id="towerWrap">
+        <div id="top">👇 <span class="en">Place the numbers here</span><span class="te">ఇక్కడ వరుసగా పెట్టండి</span></div>
+        <div id="tower"></div>
+      </div>
+      <div id="tilesBox">
+        <p>✋ <span class="en">Drag a number and drop it in the box</span><span class="te">అంకెను లాగి పెట్టెలో వదలండి</span></p>
+        <div id="tiles"></div>
+        <div class="msg" id="msg"></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <button class="btn b" id="hearBtn">🔊 <span class="en">Listen to the Numbers</span><span class="te">అంకెలు వినండి</span></button>
+      <button class="btn g" id="newBtn">🔄 <span class="en">Play Again</span><span class="te">మళ్ళీ ఆడండి</span></button>
+    </div>
+  </section>
+</main>
+
+<div id="win"><div class="card">
+  <div class="big">🏆</div>
+  <h2><span class="en">Well done! You won!</span><span class="te">శభాష్! మీరు గెలిచారు!</span></h2>
+  <div id="stars"></div>
+  <p id="winTxt"></p>
+  <div class="ctrl">
+    <button class="btn g" id="nextBtn">➡ <span class="en">Next Game</span><span class="te">తర్వాతి ఆట</span></button>
+    <button class="btn" id="againBtn">🔄 <span class="en">Play Again</span><span class="te">మళ్ళీ ఆడండి</span></button>
+    <button class="btn b" id="menuBtn">🏠 <span class="en">All Games</span><span class="te">అన్ని ఆటలు</span></button>
+  </div>
+</div></div>
+<canvas id="confetti"></canvas>
+
+<footer>ఈ యాప్ ఉపాధ్యాయుడు కొల్లి తాతబాబుచే డిజైన్ చేయబడినది</footer>
+
+<script>
+const COLORS=["#ff4d6d","#ff8c1a","#f5b700","#36c26b","#1fb5a8","#2f8cff","#6a5cff","#a24dff","#e04dc6","#ff3d7f"];
+const LEVELS=50;
+let lang="en";try{lang=localStorage.getItem("bw500_lang")||"en";}catch(e){}
+const T=(en,te)=>lang==="te"?te:en;
+const numName=n=>lang==="te"?teWords(n):words(n);
+const $=id=>document.getElementById(id);
+
+/* ---------- Number words (English) ---------- */
+const ONES=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen",
+  "fifteen","sixteen","seventeen","eighteen","nineteen"];
+const TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function words(n){
+  let s="";
+  if(n>=100){s=ONES[Math.floor(n/100)]+" hundred";n%=100;if(n)s+=" ";}
+  if(n>=20){s+=TENS[Math.floor(n/10)];if(n%10)s+="-"+ONES[n%10];}
+  else if(n>0||!s)s+=ONES[n];
+  return s.charAt(0).toUpperCase()+s.slice(1);
+}
+/* ---------- Number words (Telugu) ---------- */
+const TE1=["","ఒకటి","రెండు","మూడు","నాలుగు","ఐదు","ఆరు","ఏడు","ఎనిమిది","తొమ్మిది","పది","పదకొండు","పన్నెండు","పదమూడు",
+  "పద్నాలుగు","పదిహేను","పదహారు","పదిహేడు","పద్దెనిమిది","పందొమ్మిది"];
+const TE10=["","","ఇరవై","ముప్పై","నలభై","యాభై","అరవై","డెబ్బై","ఎనభై","తొంభై"];
+function teBelow100(n){return n<20?TE1[n]:TE10[Math.floor(n/10)]+(n%10?" "+TE1[n%10]:"");}
+function teWords(n){
+  const h=Math.floor(n/100),r=n%100;if(!h)return teBelow100(r);
+  if(h===1)return r?"నూట "+teBelow100(r):"వంద";
+  return TE1[h]+(r?" వందల "+teBelow100(r):" వందలు");
+}
+// underline numbers that could be confused when turned upside down (6, 9, 66, 69, 86, 96 ...)
+function numHTML(n){const t=String(n);return (/[69]/.test(t)&&/^[01689]+$/.test(t))?`<span class="u69">${t}</span>`:t;}
+
+/* ---------- Progress (kept on this device) ---------- */
+let best={};try{best=JSON.parse(localStorage.getItem("bw500_best")||"{}");}catch(e){best={};}
+function saveBest(){try{localStorage.setItem("bw500_best",JSON.stringify(best));}catch(e){}}
+
+/* ---------- Audio ---------- */
+let actx=null;
+function tone(freqs,dur=0.13){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;
+      const s=actx.currentTime+i*dur;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,s+dur);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+dur+.02);});
+  }catch(e){}
+}
+let enVoice=null,teVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();enVoice=v.find(x=>/^en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;teVoice=v.find(x=>/^te/i.test(x.lang))||null;}catch(e){}}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+// resolves only when the voice has fully finished (safety timeout)
+function say(text,te){
+  return new Promise(res=>{
+    if(!("speechSynthesis" in window)){setTimeout(res,600);return;}
+    try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(te){u.lang="te-IN";if(teVoice)u.voice=teVoice;}else{u.lang="en-IN";if(enVoice)u.voice=enVoice;}u.rate=.9;
+      let done=false;const fin=()=>{if(!done){done=true;res();}};u.onend=fin;u.onerror=fin;setTimeout(fin,5000);speechSynthesis.speak(u);
+    }catch(e){res();}
+  });
+}
+
+// Telugu button: speak in Telugu when the phone has a Telugu voice, otherwise English
+function sayNum(n){return (lang==="te"&&teVoice)?say(teWords(n),true):say(words(n));}
+function sayText(en,te){return (lang==="te"&&teVoice)?say(te,true):say(en);}
+
+/* ---------- Language buttons ---------- */
+function setTitle(){const a=(level-1)*10+1;
+  $("gTitle").textContent=T(`Game ${level}: ${a} to ${a+9}`,`ఆట ${level}: ${a} నుండి ${a+9} వరకు`);}
+function setLang(l){
+  lang=l;try{localStorage.setItem("bw500_lang",l);}catch(e){}
+  document.body.className="L-"+l;document.documentElement.lang=l;
+  document.querySelectorAll(".lg").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  buildMenu();if(order.length){setTitle();updateUI();$("msg").textContent="";}
+}
+document.querySelectorAll(".lg").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ---------- Menu ---------- */
+function buildMenu(){
+  const box=$("levels");box.innerHTML="";
+  for(let L=1;L<=LEVELS;L++){
+    const a=(L-1)*10+1,b=L*10,btn=document.createElement("button");btn.className="lv";
+    btn.style.background=`linear-gradient(145deg,${COLORS[(L-1)%10]},${COLORS[(L-1)%10]}cc)`;
+    const st=best[L]?"⭐".repeat(best[L]):"";
+    btn.innerHTML=`${T("Game","ఆట")} ${L}<small>${a} – ${b}</small><div class="st">${st}</div>`;
+    btn.onclick=()=>startLevel(L);box.appendChild(btn);
+  }
+}
+function showMenu(){clearInterval(timer);try{speechSynthesis.cancel();}catch(e){}busy=false;
+  $("win").classList.remove("show");$("game").classList.add("hidden");$("menu").classList.remove("hidden");buildMenu();scrollTo(0,0);}
+
+/* ---------- Game ---------- */
+let level=1,order=[],step=0,errors=0,wrongStreak=0,t0=0,timer=null,busy=false,finished=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startLevel(L){
+  level=L;$("menu").classList.add("hidden");$("game").classList.remove("hidden");
+  const a=(L-1)*10+1;setTitle();newGame();scrollTo(0,0);
+}
+function newGame(){
+  const a=(level-1)*10+1;order=Array.from({length:10},(_,i)=>a+i);
+  step=0;errors=0;wrongStreak=0;finished=false;busy=false;$("win").classList.remove("show");
+  const tw=$("tower");tw.innerHTML="";order.forEach(()=>{const d=document.createElement("div");d.className="slot";d.textContent="?";tw.appendChild(d);});
+  let nums;do{nums=shuffle(order.slice());}while(nums.join()===order.join());
+  const box=$("tiles");box.innerHTML="";
+  nums.forEach((n,i)=>{const t=document.createElement("div");t.className="tile"+(n>=100?" big":"");t.innerHTML=numHTML(n);t.dataset.n=n;
+    const c=COLORS[n%10];t.style.background=`linear-gradient(145deg,${c},${c}cc)`;bindTile(t);box.appendChild(t);});
+  $("msg").textContent="";$("msg").className="msg";clearInterval(timer);t0=0;$("sTime").textContent=0;updateUI();
+}
+function startTimer(){if(t0)return;t0=Date.now();clearInterval(timer);timer=setInterval(()=>{$("sTime").textContent=Math.floor((Date.now()-t0)/1000);},500);}
+function updateUI(){
+  $("sDone").textContent=step;$("sErr").textContent=errors;
+  $("ask").innerHTML=finished?T(`🎉 ${order[0]} to ${order[9]} completed!`,`🎉 ${order[0]} నుండి ${order[9]} వరకు పూర్తయింది!`)
+    :`${T("Number to place now:","ఇప్పుడు పెట్టాల్సిన అంకె:")}<span>${step===0?T("Which comes first?","మొదట ఏది?"):T("What comes next?","తర్వాత ఏది?")}</span>`;
+  [...$("tower").children].forEach((s,i)=>s.classList.toggle("next",i===step&&!finished));
+  document.querySelectorAll(".tile").forEach(t=>t.classList.remove("hint"));
+}
+async function attempt(tile){
+  if(busy||finished||tile.classList.contains("used"))return;
+  startTimer();const n=+tile.dataset.n;busy=true;
+  if(n===order[step]){
+    wrongStreak=0;tile.classList.add("used");
+    const slot=$("tower").children[step],c=COLORS[n%10];
+    slot.className="slot filled";slot.style.background=`linear-gradient(90deg,${c},${c}bb)`;slot.innerHTML=numHTML(n);
+    step++;const sp=sayNum(n);tone([523,659,784],.09);
+    $("msg").className="msg ok";$("msg").textContent=`${T("Correct!","సరైనది!")} ${n} – ${numName(n)} 👍`;updateUI();
+    await sp;
+    if(step===order.length)await winGame();
+  }else{
+    errors++;wrongStreak++;tone([220,180],.16);
+    tile.classList.remove("wrong");void tile.offsetWidth;tile.classList.add("wrong");
+    $("msg").className="msg bad";$("msg").textContent=T(`This is ${n}. Try again 🙂`,`ఇది ${n}. మళ్ళీ ప్రయత్నించండి 🙂`);updateUI();
+    if(wrongStreak>=2){const h=document.querySelector(`.tile[data-n="${order[step]}"]`);if(h)h.classList.add("hint");}
+    await sayText("Try again","మళ్ళీ ప్రయత్నించండి");
+  }
+  busy=false;
+}
+async function winGame(){
+  finished=true;clearInterval(timer);const secs=Math.floor((Date.now()-t0)/1000);
+  updateUI();tone([523,659,784,1047],.14);confetti();
+  const s=errors===0?3:errors<=3?2:1;if(!best[level]||s>best[level]){best[level]=s;saveBest();}
+  $("stars").textContent="⭐".repeat(s)+"☆".repeat(3-s);
+  $("winTxt").innerHTML=T(`You placed ${order[0]} to ${order[9]} in the right order!<br>⏱️ ${secs} seconds &nbsp; ❌ ${errors} mistakes`,
+    `${order[0]} నుండి ${order[9]} వరకు సరైన క్రమంలో పెట్టారు!<br>⏱️ ${secs} సెకన్లు &nbsp; ❌ ${errors} తప్పులు`);
+  $("nextBtn").classList.toggle("hidden",level>=LEVELS);
+  await new Promise(r=>setTimeout(r,700));$("win").classList.add("show");
+  await sayText("Well done! You won!","శభాష్! మీరు గెలిచారు!");
+}
+
+/* ---------- Drag and drop ---------- */
+function bindTile(t){
+  let sx,sy,ghost=null,moved=false;
+  t.addEventListener("pointerdown",e=>{if(busy||finished)return;sx=e.clientX;sy=e.clientY;moved=false;try{t.setPointerCapture(e.pointerId);}catch(_){}});
+  t.addEventListener("pointermove",e=>{
+    if(sx===undefined)return;
+    if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>10){moved=true;ghost=t.cloneNode(true);ghost.id="ghost";
+      ghost.style.width=t.offsetWidth+"px";ghost.style.height=t.offsetHeight+"px";document.body.appendChild(ghost);}
+    if(moved){ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";$("towerWrap").classList.toggle("hover",overTower(e));}
+  });
+  t.addEventListener("pointerup",e=>{
+    if(sx===undefined)return;const wasDrag=moved,onTower=wasDrag&&overTower(e);
+    if(ghost){ghost.remove();ghost=null;}$("towerWrap").classList.remove("hover");sx=undefined;
+    if(onTower)attempt(t);
+    else if(!wasDrag&&!busy&&!finished){$("msg").className="msg";$("msg").textContent=T("✋ Drag the number and drop it in the box","✋ అంకెను లాగి పెట్టెలో వదలండి");}
+  });
+  t.addEventListener("pointercancel",()=>{if(ghost){ghost.remove();ghost=null;}sx=undefined;$("towerWrap").classList.remove("hover");});
+}
+function overTower(e){const r=$("towerWrap").getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;}
+
+/* ---------- Confetti ---------- */
+function confetti(){
+  const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const p=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,r:4+Math.random()*6,
+    c:COLORS[Math.floor(Math.random()*10)],vy:2+Math.random()*3,vx:-1.5+Math.random()*3,a:Math.random()*6}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);
+    p.forEach(q=>{q.y+=q.vy;q.x+=q.vx;q.a+=.1;x.fillStyle=q.c;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.fillRect(-q.r/2,-q.r/2,q.r,q.r*1.6);x.restore();});
+    if(++f<240)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height);})();
+}
+
+/* ---------- Buttons ---------- */
+$("backBtn").onclick=showMenu;$("menuBtn").onclick=showMenu;
+$("newBtn").onclick=()=>{if(!busy)newGame();};
+$("againBtn").onclick=newGame;
+$("nextBtn").onclick=()=>{if(level<LEVELS)startLevel(level+1);};
+$("hearBtn").onclick=async()=>{
+  if(busy)return;busy=true;$("hearBtn").disabled=true;
+  for(const n of order){const t=document.querySelector(`.tile[data-n="${n}"]`);if(t)t.classList.add("hint");await sayNum(n);if(t)t.classList.remove("hint");}
+  $("hearBtn").disabled=false;busy=false;
+};
+setLang(lang);
+</script>
+</body>
+</html>
